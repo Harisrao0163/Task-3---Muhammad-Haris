@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal Deck — Interactive Web Elements | DecodeLabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="brand"><strong>DecodeLabs</strong> · Industrial Training Kit 2026</div>
+      <h1>Signal Deck</h1>
+      <p class="subhead">Project 3 — Interactive Web Elements. Every control below fires a real Input → Process → Output cycle. Watch the trace above react as you use it.</p>
+    </div>
+    <span class="tag">Task 3 · Vanilla JS</span>
+  </header>
+
+  <div class="trace" aria-label="Live IPO signal trace">
+    <div class="trace-label">
+      <span>Live signal trace</span>
+      <span id="js-trace-log">Awaiting input…</span>
+    </div>
+    <div class="trace-rail">
+      <div class="trace-node input" id="js-node-input">INPUT<span>event</span></div>
+      <div class="trace-link" id="js-link-1"></div>
+      <div class="trace-node process" id="js-node-process">PROCESS<span>logic</span></div>
+      <div class="trace-link" id="js-link-2"></div>
+      <div class="trace-node output" id="js-node-output">OUTPUT<span>mutation</span></div>
+    </div>
+  </div>
+
+  <main class="modules">
+
+    <!-- MODULE 1: Theme toggle -->
+    <section class="module">
+      <div class="module-head">
+        <h2>Display mode</h2>
+        <span class="phase-pill output">Output</span>
+      </div>
+      <p class="desc">classList.toggle() swaps a single class on &lt;body&gt;; CSS handles the rest.</p>
+      <div class="switch-row">
+        <span>Light mode</span>
+        <button class="js-toggle" id="js-theme-toggle" role="switch" aria-checked="false" aria-label="Toggle light mode"></button>
+      </div>
+    </section>
+
+    <!-- MODULE 2: Counter with state + logic -->
+    <section class="module">
+      <div class="module-head">
+        <h2>Signal counter</h2>
+        <span class="phase-pill process">Process</span>
+      </div>
+      <p class="desc">State lives in one variable. Buttons disable themselves at the bounds — the logic protects the data.</p>
+      <div class="counter-display" id="js-counter-display">0</div>
+      <div class="btn-row">
+        <button class="ctrl" id="js-decrement">− Decrease</button>
+        <button class="ctrl" id="js-reset">Reset</button>
+        <button class="ctrl" id="js-increment">+ Increase</button>
+      </div>
+      <div class="limit-note" id="js-limit-note"></div>
+    </section>
+
+    <!-- MODULE 3: Dynamic task list -->
+    <section class="module" style="grid-column: span 2;">
+      <div class="module-head">
+        <h2>Active signals</h2>
+        <span class="phase-pill input">Input</span>
+      </div>
+      <p class="desc">Typing and clicking create real DOM nodes at runtime via createElement() — nothing here is pre-written in the HTML.</p>
+      <div class="task-input-row">
+        <input type="text" class="js-task-input" id="js-task-input" placeholder="Describe a signal to track…" maxlength="60">
+        <button class="add-btn" id="js-add-task">Add</button>
+      </div>
+      <ul class="task-list" id="js-task-list"></ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>DecodeLabs — Frontend Development, Batch 2026</span>
+    <span id="js-footer-clock"></span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
